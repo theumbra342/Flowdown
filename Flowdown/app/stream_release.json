@@ -1,0 +1,10 @@
+{
+  "windows": {
+    "sha256": "89ef6f55696757506f0f1128e4485fd818fec3cea6e7470d3c2ef1efcaf44435",
+    "size": 8600282
+  },
+  "ubuntu": {
+    "sha256": "498425fa329b2f3f0205403f7fecc4513b1af88c49e25b3eb0bf46b793fa07f9",
+    "size": 5303520
+  }
+}

@@ -1,0 +1,90 @@
+body[data-private='true'] {
+  --chrome-strip: #241a32;
+  --chrome-toolbar: #31243f;
+  --chrome-field: #21172d;
+  --chrome-text: #eee7fa;
+  --chrome-muted: #b7a8cc;
+  --chrome-focus: #c4a4f5;
+}
+body[data-private='true'] #surface {
+  background: radial-gradient(ellipse at 50% 20%, #62468a30, transparent 65%), #21192d;
+}
+body[data-private='true'] #bookmarks-bar {
+  display: none;
+}
+body[data-private='true'] #home-card > .app-logo,
+body[data-private='true'] #home-card > .eyebrow,
+body[data-private='true'] #home-card > h1,
+body[data-private='true'] #home-card > p,
+body[data-private='true'] #recent-sites,
+body[data-private='true'] .home-recent-title {
+  display: none !important;
+}
+body[data-private='true'] #home-card {
+  padding-top: 55px;
+}
+body[data-private='true'] #home-search-form {
+  background: #31243f;
+  border-color: #6a547e;
+}
+#private-home {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  margin: 65px auto 0;
+  color: #eee7fa;
+}
+#private-home svg {
+  width: 260px;
+  height: 130px;
+  max-width: 90%;
+}
+#private-home h2 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  margin: 20px 0 8px;
+}
+#private-home p {
+  color: #b7a8cc;
+  font-size: 12px;
+  line-height: 1.9;
+}
+body[data-private='true'] #media-panel {
+  background: #31243f;
+  border-color: #574267;
+}
+body[data-private='true'] .media-card {
+  background: #241a32;
+  border-color: #574267;
+}
+body[data-private='true'] footer {
+  background: #241a32;
+  border-color: #574267;
+}
+body[data-private='true'] #private-tab {
+  background: #c4a4f522;
+  color: #e1c9ff;
+}
+body[data-private='true'] #browser-toolbar #address-form:focus-within {
+  background: #3d2b50;
+  border-color: #c4a4f5;
+  box-shadow: 0 0 0 1px #c4a4f5;
+}
+body[data-private='true'] #browser-toolbar #address-form:hover {
+  background: #3a2b49;
+}
+#tab-strip .private-badge {
+  color: #ddd2ec;
+  font-size: 19px;
+}
+
+#adblock-toggle[data-enabled='true'] {
+  color: var(--chrome-focus);
+}
+body[data-private='true'] #adblock-toggle[data-enabled='true'] {
+  color: #c4a4f5;
+}
+#adblock-toggle[data-enabled='false'] {
+  color: #9aa0a6;
+}

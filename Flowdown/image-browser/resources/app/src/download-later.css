@@ -1,0 +1,36 @@
+#download-later-page {
+  height: 100%;
+  overflow: auto;
+  padding: 26px clamp(18px, 5vw, 72px);
+}
+.later-header, #later-review-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.later-header { justify-content: space-between; margin-bottom: 16px; }
+.later-header h1 { margin: 0; }
+.later-header p, #later-feedback, #later-list small { color: var(--muted, #abb4bf); }
+#later-search { width: min(440px, 100%); }
+#later-list { display: grid; gap: 8px; list-style: none; padding: 0; }
+#later-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line, #39434d);
+  border-radius: 8px;
+}
+#later-list strong, #later-list small, #later-review-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#later-list small { margin-top: 4px; }
+#later-review-bar {
+  padding: 5px 12px;
+  border-bottom: 1px solid var(--line, #39434d);
+}
+#later-review-title { flex: 1; min-width: 0; }

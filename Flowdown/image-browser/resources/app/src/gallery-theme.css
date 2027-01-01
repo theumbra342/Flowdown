@@ -1,0 +1,65 @@
+/* Neutral chrome, green controls and progress. */
+:root, body[data-download-mode='image'] {
+  --chrome-strip: #202124;
+  --chrome-toolbar: #292a2d;
+  --chrome-field: #202124;
+  --chrome-focus: #82dfaa;
+  --chrome-image: #82dfaa;
+  --chrome-bookmark: #82dfaa;
+  --accent: #82dfaa;
+}
+#media-toggle, #media-panel, #downloads-page, #later-page, #later-review-bar,
+#download-toast, [data-action='downloads'], [data-action='downloadLater'] { display:none !important; }
+:is(.brand-mini,.app-logo) { filter: hue-rotate(255deg) saturate(.85); }
+#home-card .eyebrow, #home-search-form button, #home-search-form svg { color:#92e8b2; }
+#home-search-form:focus-within { outline: 2px solid #6ace91; }
+#image-single:not(.hidden),#image-capture-toggle:not(.hidden),
+#image-collection:not(.hidden),#image-retry:not(.hidden) {
+  display:inline-flex; align-items:center; gap:5px; width:auto; flex:none;
+  padding:0 10px; height:32px; border-radius:7px; font-size:12px;
+  color:#a9edc3; background:#284535; border:1px solid #3f6953;
+}
+#image-single:disabled, #image-capture-toggle:disabled { opacity:.52; }
+#image-single:hover:enabled, #image-capture-toggle:hover:enabled,
+#image-single[aria-pressed=true], #image-capture-toggle[aria-pressed=true],
+#image-folder-confirm, #image-collection:not(.hidden) { background:#80dea5; color:#102b1c; }
+#folder-progress:not([hidden]) { display:flex; align-items:center; gap:10px; min-width:0; color:#a0ecc0; }
+#folder-progress progress { width:clamp(75px,14vw,230px); height:8px; accent-color:#42cb79; }
+#folder-progress progress::-webkit-progress-bar { background:#42464a; border-radius:6px; }
+#folder-progress progress::-webkit-progress-value { background:#42cb79; border-radius:6px; }
+#folder-progress span { max-width:40vw; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+footer #status { flex:1; min-width:0; }
+
+body[data-download-mode='image'] {
+  --chrome-toolbar: #292a2d;
+  --chrome-focus: #83dca3;
+  --chrome-bookmark: #83dca3;
+}
+body #tab-strip .browser-tab.image-mode {background:#2c2d30;color:#dce5e0}
+body #tab-strip .browser-tab.image-mode.active {background:#3a3b3f;box-shadow:inset 0 -2px #71d398}
+body #tab-strip .browser-tab.image-mode:hover {background:#414346}
+#home-card .eyebrow, #home-card .search-icon, .home-recent-title {color:#83dca3}
+#home-card #home-search-form button {background:#81dca3; color:#102919}
+#home-card #home-search-form button:hover {background:#a2ecbc}
+#image-capture-toggle svg { height:17px; width:17px; }
+#image-single, #image-capture-toggle {white-space:nowrap}
+#folder-progress:not([hidden]) {flex-shrink:0}
+#folder-progress>span {display:block; max-width:42vw}
+#folder-progress[hidden] {display:none}
+#browser-toolbar #image-single[aria-pressed="true"], #browser-toolbar #image-capture-toggle[aria-pressed="true"] {
+  background:#7ed9a0;color:#172d21;
+}
+
+body #tab-strip .browser-tab.image-mode .tab-title { color: #e4e8e6; }
+body #tab-strip .browser-tab.image-mode.active .tab-title { color: #b2f0c6; }
+#browser-toolbar #image-single[aria-pressed=true], #browser-toolbar #image-capture-toggle[aria-pressed=true] {
+  background: #81dca2; color: #102a1b;
+}
+#address-form:focus-within { border-color:#81dca2; }
+@media(max-width: 980px) {
+  #browser-toolbar :is(#image-single, #image-capture-toggle, #image-collection, #image-retry) {
+    padding:0 6px;font-size:11px;
+  }
+  #image-capture-toggle svg {display:none;}
+  #folder-progress>span {max-width:30vw;}
+}

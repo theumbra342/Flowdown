@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr"
+  ><head
+    ><meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width,initial-scale=1" /><meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'" /><title
+      >Tarayıcı araçları</title
+    ><link rel="stylesheet" href="tools-panel.css" /></head
+  ><body
+    ><header
+      ><h1 id="title">Sekmelerde ara</h1><button id="close" aria-label="Kapat">×</button></header
+    ><input
+      id="query"
+      type="search"
+      placeholder="Başlık, adres veya grup ara"
+      aria-label="Sekmelerde ara"
+      autocomplete="off" /><form id="save-form" hidden
+      ><input
+        id="session-name"
+        maxlength="80"
+        placeholder="Oturum adı"
+        aria-label="Oturum adı"
+        required
+      /><button type="submit">Kaydet</button></form
+    ><p id="hint"></p><div id="results"></div><p id="feedback" role="status"></p
+    ><script src="tools-panel.js"></script></body
+></html>

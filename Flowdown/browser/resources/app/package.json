@@ -1,0 +1,14 @@
+{
+  "name": "akisindir-browser",
+  "productName": "Flowdown Browser",
+  "version": "1.32.0",
+  "private": true,
+  "main": "src/main.js",
+  "dependencies": {
+    "googlevideo": "4.1.1",
+    "@bufbuild/protobuf": "2.16.0",
+    "yauzl": "3.4.0",
+    "buffer-crc32": "1.0.0",
+    "pend": "1.2.0"
+  }
+}

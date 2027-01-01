@@ -1,0 +1,81 @@
+#reader-page {
+  min-height: 100%;
+  background: #202124;
+  color: #e8eaed;
+  padding: 22px 28px 70px;
+}
+body[data-private='true'] #reader-page {
+  background: #241a32;
+}
+.reader-toolbar {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  max-width: 780px;
+  margin: auto auto 25px;
+}
+.reader-toolbar button {
+  background: #303134;
+  border: 1px solid #5f6368;
+  color: #a8c7fa;
+  border-radius: 8px;
+  padding: 8px 13px;
+}
+.reader-article {
+  max-width: 740px;
+  margin: auto;
+}
+#reader-title {
+  font-size: 34px;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  margin: 14px 0;
+}
+#reader-source {
+  color: #9aa0a6;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+#reader-body {
+  font-family: Georgia, Cambria, serif;
+  font-size: 20px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+#reader-body p {
+  margin: 0 0 1.2em;
+}
+#reader-body a {
+  color: #8ab4f8;
+}
+#reader-body h2,
+#reader-body h3 {
+  line-height: 1.4;
+  margin-top: 1.6em;
+}
+#reader-body blockquote {
+  border-left: 3px solid #8ab4f8;
+  margin-left: 0;
+  padding-left: 22px;
+  color: #bdc1c6;
+}
+#reader-body pre {
+  white-space: pre-wrap;
+  background: #292a2d;
+  padding: 16px;
+  border-radius: 8px;
+}
+#reader-body table {
+  max-width: 100%;
+  border-collapse: collapse;
+}
+#reader-body td,
+#reader-body th {
+  padding: 8px;
+  border: 1px solid #5f6368;
+}
+#reader-toggle[aria-pressed='true'] {
+  color: #a8c7fa;
+  background: #8ab4f81a;
+}

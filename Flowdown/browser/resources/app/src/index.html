@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="tr"
+  ><head
+    ><meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width,initial-scale=1" /><meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'" /><title
+      >Flowdown • Tarayıcı</title
+    ><link rel="icon" href="app-logo.png" /><link rel="stylesheet" href="style.css" /><link
+      rel="stylesheet"
+      href="browser-ui.css" /><link rel="stylesheet" href="chrome.css" /><link
+      rel="stylesheet" href="download-later.css" /><link
+      rel="stylesheet"
+      href="polish.css" /><link rel="stylesheet" href="private.css" /><link
+      rel="stylesheet"
+      href="manager.css" /><link rel="stylesheet" href="workspace.css" /><link
+      rel="stylesheet"
+      href="reader.css" /><link rel="stylesheet" href="downloads-ui.css" /><link
+      rel="stylesheet"
+      href="clear-data.css" /></head
+  ><body>
+    <svg class="chrome-sprite" aria-hidden="true">
+      <defs>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6M9 12h11" /></symbol>
+        <symbol id="i-forward" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6M15 12H4" /></symbol>
+        <symbol id="i-reload" viewBox="0 0 24 24">
+          <path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6" />
+        </symbol>
+        <symbol id="i-stop" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24">
+          <path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m16 16 4 4" />
+        </symbol>
+        <symbol id="i-tune" viewBox="0 0 24 24">
+          <path d="M3 7h4m6 0h8M3 17h8m6 0h4" />
+          <circle cx="10" cy="7" r="3" />
+          <circle cx="14" cy="17" r="3" />
+        </symbol>
+        <symbol id="i-star" viewBox="0 0 24 24">
+          <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z" />
+        </symbol>
+        <symbol id="i-more" viewBox="0 0 24 24">
+          <circle cx="12" cy="5" r="1" fill="currentColor" />
+          <circle cx="12" cy="12" r="1" fill="currentColor" />
+          <circle cx="12" cy="19" r="1" fill="currentColor" />
+        </symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <symbol id="i-tab-group" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z" />
+        </symbol>
+        <symbol id="i-newtab" viewBox="0 0 24 24"><path d="M7 3h10v5h4v13H3V8h4Z" /></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" />
+        </symbol>
+        <symbol id="i-puzzle" viewBox="0 0 24 24">
+          <path d="M9 4H4v6c4-2 4 6 0 4v6h6c-2-4 6-4 4 0h6v-6c4 2 4-6 0-4V4h-6c2-4-6-4-4 0Z" />
+        </symbol>
+        <symbol id="i-music" viewBox="0 0 24 24">
+          <path d="M9 18V5l11-2v13M9 9l11-2" />
+          <ellipse cx="6" cy="18" rx="3" ry="2.5" />
+          <ellipse cx="17" cy="16" rx="3" ry="2.5" />
+        </symbol>
+      </defs></svg
+    ><div id="chrome-topline"
+      ><div class="tab-strip" id="tab-strip"
+        ><button
+          id="tab-overview"
+          type="button"
+          title="Sekmelerde ara · Ctrl+Shift+A"
+          aria-label="Açık sekmeler"
+          ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-down"></use></svg></button
+        ><button id="new-tab-group" type="button" title="Sekme grubu oluştur" aria-label="Sekme grubu oluştur"
+          ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-tab-group"></use></svg></button
+        ><div id="browser-tabs" role="tablist" aria-label="Tarayıcı sekmeleri"></div
+        ><button
+          id="new-tab"
+          type="button"
+          title="Yeni sekme · Ctrl+T"
+          aria-label="Yeni sekme · Ctrl+T"
+          ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-plus"></use></svg></button></div
+      ><div id="rail-title" class="hidden"
+        ><img class="brand-mini" src="app-logo.png" alt="" /><span>Flowdown</span></div
+      ></div
+    ><header id="browser-toolbar" aria-label="Gezinme ve adres çubuğu"
+      ><button id="back" type="button" title="Geri · Alt+Sol" aria-label="Geri · Alt+Sol"
+        ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-back"></use></svg></button
+      ><button id="forward" type="button" title="İleri · Alt+Sağ" aria-label="İleri · Alt+Sağ"
+        ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-forward"></use></svg></button
+      ><button id="reload" type="button" title="Yenile · F5" aria-label="Yenile · F5"
+        ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-reload"></use></svg></button
+      ><button id="home" type="button" title="Ana sayfa" aria-label="Ana sayfa"
+        ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-home"></use></svg></button
+      ><form id="address-form" role="search"
+        ><button id="site-info" type="button" title="Google’da ara" aria-label="Google’da ara"
+          ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-search"></use></svg></button
+        ><input
+          id="address"
+          placeholder="Google’da arayın veya URL yazın"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Adres veya Google araması" /><button
+          id="address-go"
+          type="submit"
+          title="Git"
+          aria-label="Git"
+          ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-forward"></use></svg></button
+        ><button
+          id="bookmark"
+          type="button"
+          title="Yer imi ekle · Ctrl+D"
+          aria-label="Yer imi ekle · Ctrl+D"
+          ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-star"></use></svg></button></form
+      ><button
+        id="store-install"
+        type="button"
+        class="hidden"
+        title="Mağazadaki uzantıyı getir ve izinlerini incele"
+        >Uzantıyı yükle</button
+      ><button
+        id="reader-toggle"
+        type="button"
+        title="Okuma modu · F9"
+        aria-label="Okuma modu · F9"
+        aria-pressed="false"
+        ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"
+          /></svg></button
+      ><button
+        id="adblock-toggle"
+        type="button"
+        aria-label="Brave reklam engelleme"
+        title="Brave reklam engelleme"
+        ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3 3 7v5c0 5 5 8 9 10 4-2 9-5 9-10V7Z" />
+          <path d="m8 12 3 3 5-6" /></svg></button
+      ><button id="extensions-menu" type="button" title="Uzantılar" aria-label="Uzantılar"
+        ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-puzzle"></use></svg></button
+      ><button
+        id="playback-menu"
+        class="hidden"
+        type="button"
+        title="Medya kontrolleri"
+        aria-label="Medya kontrolleri"
+        ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-music"></use></svg></button
+      ><button
+        id="media-toggle"
+        type="button"
+        title="Bu sayfadaki videolar"
+        aria-label="Bu sayfadaki videolar"
+        ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-download"></use></svg
+        ><span id="media-count">0</span></button
+      ><button
+        id="split-toggle"
+        class="hidden"
+        type="button"
+        title="Bölünmüş görünüm"
+        aria-label="Bölünmüş görünüm"
+        aria-pressed="false"
+        ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M12 4v16" /></svg></button
+      ><button
+        id="private-tab"
+        class="hidden"
+        type="button"
+        aria-label="Yeni gizli sekme"
+        title="Yeni gizli sekme · Ctrl+Shift+N"
+        ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 10h20M4 10l2 9h5l1-5 1 5h5l2-9M8 4l-2 6m10-6 2 6" /></svg></button
+      ><button
+        id="browser-manager"
+        type="button"
+        title="Tarayıcı menüsü"
+        aria-label="Tarayıcı menüsü"
+        ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-more"></use></svg></button
+    ></header>
+    <nav id="later-review-bar" class="hidden" aria-label="Sonra indir incelemesi">
+      <strong id="later-review-title"></strong>
+      <button id="later-return" type="button">Listeye dön</button>
+      <button id="later-next" type="button">Sonraki</button>
+      <button id="later-done" type="button">Listeden çıkar ve geç</button>
+    </nav>
+    <nav id="bookmarks-bar" aria-label="Yer imleri"
+      ><button id="bookmarks-manage" title="Yer imlerini yönet" aria-label="Yer imlerini yönet"
+        >▦</button
+      ><div id="bookmark-items"></div></nav
+    ><main>
+      <section id="browser">
+        <div id="surface"
+          ><div id="find-bar" class="hidden" role="search" aria-label="Sayfada bul"
+            ><input
+              id="find-query"
+              type="search"
+              placeholder="Sayfada bul"
+              aria-label="Sayfada aranacak metin"
+              autocomplete="off"
+            /><span id="find-count" aria-live="polite"></span
+            ><label class="find-case-label" title="Büyük/küçük harf eşleştir"
+              ><input id="find-case" type="checkbox" />Aa</label
+            ><button
+              id="find-previous"
+              type="button"
+              aria-label="Önceki eşleşme"
+              title="Önceki · Shift+Enter"
+              >↑</button
+            ><button
+              id="find-next"
+              type="button"
+              aria-label="Sonraki eşleşme"
+              title="Sonraki · Enter"
+              >↓</button
+            ><button
+              id="find-close"
+              type="button"
+              aria-label="Aramayı kapat"
+              title="Kapat · Escape"
+              >×</button
+            ></div
+          ><div id="split-toolbar" class="hidden" aria-label="Bölünmüş görünüm"
+            ><div id="split-pages"></div
+            ><button
+              id="split-swap"
+              title="Sayfaların yerini değiştir"
+              aria-label="Sayfaların yerini değiştir"
+              >⇄</button
+            ><button
+              id="split-close"
+              title="Bölünmüş görünümü kapat"
+              aria-label="Bölünmüş görünümü kapat"
+              >×</button
+            ></div
+          ><div
+            id="split-divider"
+            class="hidden"
+            role="separator"
+            aria-label="Sayfa genişliklerini ayarla"
+            aria-orientation="vertical"
+            tabindex="0"
+          ></div
+          ><div id="home-card"
+            ><img class="hero-icon app-logo" src="app-logo.png" alt="Flowdown" /><p
+              class="eyebrow"
+              >FLOWDOWN TARAYICI</p
+            ><h1>Nereye gidelim?</h1
+            ><p
+              >Kelimelerle ara, keşfet. Site adreslerini yukarıdaki adres çubuğuna
+              yazabilirsin.</p
+            ><form id="home-search-form" role="search"
+              ><svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#i-search"></use></svg
+              ><input
+                id="home-search"
+                aria-label="Google’da kelime ara"
+                placeholder="Google’da kelime ara"
+                autocomplete="off"
+              /><button type="submit" aria-label="Google’da ara">Ara</button></form
+            ><h2 class="home-recent-title">Son ziyaret ettiğin sayfalar</h2
+            ><div id="recent-sites"></div
+            ><div id="private-home" class="hidden"
+              ><svg viewBox="0 0 260 130" role="img" aria-label="Gizli sekme gözlüğü">
+                <path
+                  d="M12 42 2 20m246 22 10-22"
+                  stroke="#fff"
+                  stroke-width="9"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M10 40h95l8 53c-7 23-83 23-91 0Zm145 0h95l-12 53c-8 23-84 23-91 0Z"
+                  fill="#09090b"
+                  stroke="#f5f5f5"
+                  stroke-width="9"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M108 56q22-19 44 0"
+                  fill="none"
+                  stroke="#f5f5f5"
+                  stroke-width="10"
+                /></svg
+              ><h2>GİZLİ SEKME</h2
+              ><p
+                >Bu sekmenin çerezleri kapatıldığında silinir.<br />Ziyaretlerin geçmişe
+                kaydedilmez.</p
+              ></div
+            ></div
+          ><section id="downloads-page" class="hidden" aria-label="İndirmeler">
+            <header class="downloads-heading"
+              ><div
+                ><h1>İndirmeler</h1
+                ><p>Aynı indirmeleri Flowdown uygulamasından da yönetebilirsin.</p></div
+              ><button id="downloads-refresh">↻ Yenile</button></header
+            >
+            <div class="downloads-layout"
+              ><aside
+                ><input
+                  id="downloads-search"
+                  type="search"
+                  placeholder="Dosya veya site ara"
+                  aria-label="İndirmelerde ara" /><select
+                  id="downloads-filter"
+                  aria-label="İndirme durumu"
+                  ><option value="all">Tümü</option
+                  ><option value="active">İndiriliyor</option
+                  ><option value="queued">Sırada</option
+                  ><option value="paused">Duraklatıldı</option
+                  ><option value="complete">Tamamlandı</option
+                  ><option value="error">Hatalı</option></select
+                ><button id="downloads-pause-all">Ⅱ Tümünü duraklat</button
+                ><button id="downloads-resume-all">▶ Bekleyenleri devam ettir</button
+                ><hr /><button id="downloads-reports" data-debug-only hidden>Hata raporları</button
+                ><button id="downloads-power">Kuyruk bitince bilgisayarı kapat</button
+                ><p id="downloads-power-state"></p></aside
+              ><div class="downloads-main"
+                ><details id="download-settings"
+                  ><summary>İndirme ayarları</summary
+                  ><form id="downloads-settings-form"
+                    ><label class="download-folder-label"
+                      >Kayıt klasörü<div
+                        ><input id="dl-folder" readonly aria-label="Kayıt klasörü" /><button
+                          type="button"
+                          id="dl-pick-folder"
+                          >Klasör seç</button
+                        ></div
+                      ></label
+                    ><div class="downloads-settings-grid"
+                      ><label
+                        >Aynı anda indirme<input
+                          id="dl-parallel"
+                          type="number"
+                          min="1"
+                          max="10"
+                          required /></label
+                      ><label
+                        >Dosya başına bağlantı<input
+                          id="dl-connections"
+                          type="number"
+                          min="1"
+                          max="16"
+                          required /></label
+                      ><label
+                        >Dosya hız sınırı (KB/sn, 0 = sınırsız)<input
+                          id="dl-rate"
+                          type="number"
+                          min="0"
+                          max="1000000"
+                          required /></label
+                      ><label
+                        >Video biçimi<select id="dl-container"
+                          ><option value="mkv">MKV</option
+                          ><option value="mp4">MP4</option></select
+                        ></label
+                      ></div
+                    ><label class="dl-check"
+                      ><input id="dl-scheduled" type="checkbox" />Yeni indirmeleri belirtilen
+                      saatte başlat</label
+                    ><input
+                      id="dl-start"
+                      type="datetime-local"
+                      aria-label="İndirme başlangıç zamanı"
+                    /><label class="dl-check"
+                      ><input id="dl-share" type="checkbox" />Bitince CloseShare listesine
+                      ekle (program açıkken)</label
+                    ><p
+                      >Çoklu bağlantı, güvenli devam etme, hata tekrarları, IPv4 denemesi ve
+                      yavaş indirmede otomatik motor kurtarma kullanılır. Bu ayarlar yeni
+                      indirmelere uygulanır.</p
+                    ><div class="downloads-settings-actions"
+                      ><button type="submit" class="dl-primary">Ayarları kaydet</button
+                      ><button type="button" id="dl-engine-update"
+                        >Video motorunu güncelle</button
+                      ><button type="button" id="dl-engine-reset"
+                        >Paketli motora dön</button
+                      ></div
+                    ></form
+                  ></details
+                ><div id="downloads-feedback" class="download-help" role="status"></div
+                ><div id="download-list"></div></div
+            ></div>
+            <dialog id="download-details-dialog"
+              ><header
+                ><h2>İndirme ayrıntıları</h2
+                ><button id="download-details-close" aria-label="Kapat">×</button></header
+              ><pre id="download-details-text"></pre>
+            </dialog>
+          </section>
+          <section id="reader-page" class="hidden" aria-label="Okuma modu"
+            ><nav class="reader-toolbar"
+              ><button id="reader-smaller" aria-label="Yazıyı küçült">A−</button
+              ><button id="reader-larger" aria-label="Yazıyı büyüt">A+</button
+              ><button id="reader-exit">Sayfaya dön · F9</button></nav
+            ><article class="reader-article"
+              ><h1 id="reader-title"></h1><p id="reader-source"></p
+              ><div id="reader-body"></div></article></section
+          ><section id="download-later-page" class="hidden" aria-label="Sonra indir">
+            <header class="later-header">
+              <div><h1>Sonra indir</h1><p>Sakladığın video sayfalarını tek sekmede sırayla aç.</p></div>
+              <button id="later-start" type="button">Sırayla incele</button>
+            </header>
+            <input id="later-search" type="search" placeholder="Kaydedilen sayfalarda ara" aria-label="Kaydedilen sayfalarda ara" />
+            <p id="later-feedback" role="status"></p>
+            <ol id="later-list"></ol>
+          </section
+          ><section id="history-page" class="hidden" aria-label="Geçmiş"
+            ><header class="history-header"
+              ><div class="history-brand"><img src="app-logo.png" alt="" /><h1>Geçmiş</h1></div
+              ><input
+                id="history-search"
+                type="search"
+                placeholder="Geçmişte ara"
+                aria-label="Geçmişte ara" /></header
+            ><div class="history-layout"
+              ><nav class="history-nav"
+                ><button class="active" id="history-all">Akış geçmişi</button
+                ><button id="history-cookies">Çerezler ve site verileri</button
+                ><button id="history-bookmarks">Yer imleri</button
+                ><button id="history-clear">Geçmişi temizle</button></nav
+              ><div class="history-main"
+                ><section id="history-records"
+                  ><div id="history-selection" class="hidden"
+                    ><span id="history-selected-count"></span
+                    ><button id="history-delete-selected">Seçilenleri sil</button
+                    ><button id="history-selection-clear">Seçimi kaldır</button></div
+                  ><div id="history-list"></div
+                  ><button id="history-more" class="hidden">Daha fazla göster</button
+                  ><p id="history-feedback" role="status"></p></section
+                ><section id="cookie-page" class="hidden"
+                  ><div class="cookie-heading"
+                    ><div
+                      ><h2>Çerezler ve site verileri</h2
+                      ><p id="cookie-scope">Normal tarayıcı oturumu</p></div
+                    ><button id="cookies-clear-all">Tüm çerezleri temizle</button></div
+                  ><input
+                    id="cookie-search"
+                    type="search"
+                    placeholder="Site veya çerez adı ara"
+                    aria-label="Site veya çerez adı ara" /><p id="cookie-count"></p
+                  ><div id="cookie-list"></div
+                  ><p
+                    id="cookie-feedback"
+                    role="status"
+                  ></p></section></div></div></section></div
+      ></section>
+      <aside id="media-panel" class="hidden"
+        ><div class="panel-title"
+          ><h2>Bu sayfadaki videolar</h2
+          ><button id="media-close" aria-label="Video listesini kapat">×</button></div
+        ><details id="media-options" class="media-options">
+          <summary>Yakalama ayarları<span id="media-options-state"></span></summary>
+          <div class="media-options-body"
+            ><label class="check"
+              ><input id="capture-enabled" type="checkbox" checked /> Videoları otomatik
+              algıla</label
+            ><label class="check"
+              ><input id="use-session" type="checkbox" /> Analizde bu sitenin oturumunu
+              kullan</label
+            ><label class="check" id="extensionless-option"
+              ><input id="extensionless-enabled" type="checkbox" /> Bu sitede uzantısız
+              kaynakları doğrula</label
+            ><label class="media-method-label" for="media-method">Tespit yöntemi</label
+            ><select id="media-method"
+              ><option value="auto">Otomatik</option
+              ><option value="browser">Tarayıcıyla yakala</option
+              ><option value="ytdlp">yt-dlp ile çözümle</option></select
+            ><p class="hint"
+              >Doğru videoyu seçmek için oynatıcının üzerinde sağ tıkla → Bu medyayı yakala.</p
+            ><button id="send-page">Sayfayı indirmeye gönder</button
+            ><button id="media-clear">Listeyi temizle</button>
+            <details id="capture-trace-tools" data-debug-only hidden class="capture-trace-tools">
+              <summary>Medya tanısı</summary>
+              <p class="hint"
+                >Bu sekmede tanıyı başlat, sayfayı yenileyip videoyu oynat. Kayıt en fazla 10
+                dakika sürer; adres, çerez ve video içeriği kaydetmez.</p
+              >
+              <div class="capture-trace-actions">
+                <button id="capture-trace-start">Tanıyı başlat</button>
+                <button id="capture-trace-stop" disabled>Durdur</button>
+                <button id="capture-trace-export" disabled>JSON kaydet</button>
+                <button id="capture-trace-discard" disabled>Kaydı temizle</button>
+              </div>
+              <p id="capture-trace-status" class="hint" role="status">Tanı kaydı kapalı.</p>
+              <p
+                id="capture-trace-feedback"
+                class="hint"
+                role="status"
+              ></p> </details></div></details
+        ><div id="media-list"></div
+        ><div id="media-feedback" class="download-help" role="status"></div></aside
+    ></main>
+    <dialog id="browser-dialog"
+      ><div class="browser-dialog-head"
+        ><h2>Tarayıcın</h2
+        ><button id="browser-dialog-close" aria-label="Tarayıcı yönetimini kapat"
+          >×</button
+        ></div
+      ><div class="browser-manager-nav"
+        ><button data-browser-section="bookmarks">Yer imleri</button
+        ><button data-browser-section="permissions">Site izinleri</button
+        ><button data-browser-section="extensions">Eklentiler</button
+        ><button data-browser-section="settings">Ayarlar</button></div
+      ><div id="browser-dialog-body"></div><p id="browser-feedback" role="status"></p
+    ></dialog>
+    <div id="download-toast" class="hidden" role="status"
+      ><span id="download-toast-label"></span
+      ><button id="download-toast-open">İndirmeleri göster</button></div
+    ><footer
+      ><span id="status">Bir adres yaz veya Google’da ara.</span
+      ><span>Flowdown 1.32</span></footer
+    ><script src="browser-ui.js"></script
+    ><script src="download-presentation.js"></script
+    ><script src="renderer.js"></script
+    ><script src="capture-trace-ui.js"></script
+    ><script src="tab-activity.js"></script
+    ><script src="chrome-ui.js"></script
+    ><script src="history-ui.js"></script
+    ><script src="download-later-ui.js"></script
+    ><script src="workspace-ui.js"></script
+    ><script src="reader-ui.js"></script
+    ><script src="downloads-ui.js"></script
+    ><script src="clear-data-ui.js"></script><script src="ui-language.js"></script></body
+></html>

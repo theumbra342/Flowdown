@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr"
+  ><head
+    ><meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width,initial-scale=1" /><title>Flowdown</title
+    ><link rel="stylesheet" href="popup.css" /></head
+  ><body>
+    <header
+      ><span class="icon">↓</span
+      ><div><h1>Flowdown</h1><p>Brave • Medya yakalama</p></div></header
+    >
+    <section><strong id="site">Sekme okunuyor…</strong><p id="title"></p></section>
+    <button id="send" disabled>Yalnızca linki gönder</button>
+    <button id="session" class="primary" disabled>Bu sitenin oturumuyla gönder</button>
+    <p class="note"
+      >Oturum düğmesi, yalnızca açık sayfayla ilgili çerezleri bilgisayarındaki Flowdown’e
+      aktarır. Şifren istenmez; Oturum desteği YouTube ve X içindir.</p
+    >
+    <section class="capture"
+      ><h2>Otomatik video algılama</h2
+      ><p
+        >Bir kez izin ver, sonra videoyu oynat. Bulunan videolar simgede ve oynatıcının yanındaki
+        indirme düğmesinde görünür. Çerezler otomatik aktarılmaz.</p
+      ><button id="captureStart" disabled>Otomatik algılamayı etkinleştir</button
+      ><div class="bottom"
+        ><button id="captureRefresh" disabled>Listeyi yenile</button
+        ><button id="captureStop" disabled>Bu sekmede durdur</button></div
+      ><div id="mediaList"></div
+      ><button id="captureRevoke">Medya erişim iznini kaldır</button></section
+    >
+    <p id="status" role="status"></p
+    ><div class="bottom"
+      ><button id="test">Bağlantıyı kontrol et</button
+      ><button id="revoke">Site iznini kaldır</button></div
+    >
+    <p class="small"
+      >Kayıtlı oturumları programdan silebilirsin. Site iznini kaldırmak mevcut kayıtları silmez.
+      DRM koruması aşılmaz.</p
+    >
+    <script type="module" src="popup.js"></script></body
+></html>

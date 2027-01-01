@@ -1,0 +1,9 @@
+{
+  "sha256": "30c14c215dd1a4d01db7868bc7bd823cf5b786869feca440377ff4c5c91ea697",
+  "size": 64322757,
+  "files": {
+    "general2.onnx": "09b7f26aa987bd9a2a44e3404f44eff145d687c908cc5391a53a39582f5dcd3f",
+    "general4.onnx": "823ca961ca7d014eb8a3cd2a84ed44b4516ff8a2c215e1f34a0a6eb30c358367",
+    "fast4.onnx": "8f379dd4f5a65e65d0aa575dedca33baf4b5b481f9b342d9689964bf76db08eb"
+  }
+}

@@ -1,0 +1,67 @@
+Flowdown includes independent third-party components. Their licenses are
+preserved in runtime/LICENSE.txt, deps/*dist-info/licenses and tools/.
+This distribution does not replace those licenses with the app's MIT license.
+
+CPython 3.13.7 — PSF license
+https://www.python.org/downloads/release/python-3137/
+https://github.com/python/cpython/tree/v3.13.7
+
+PySide6 Essentials / Addons Multimedia subset / shiboken6 6.11.2 — LGPLv3/GPLv3 or commercial
+Qt is dynamically loaded and can be replaced. The app source is supplied.
+https://code.qt.io/cgit/pyside/pyside-setup.git/
+https://code.qt.io/cgit/qt/qtbase.git/
+https://download.qt.io/official_releases/QtForPython/
+https://www.qt.io/licensing/open-source-lgpl-obligations
+
+aria2 1.37.0 — GPLv2+; official Windows build1
+Source: https://github.com/aria2/aria2/releases/tag/release-1.37.0
+https://github.com/aria2/aria2/tree/release-1.37.0
+
+yt-dlp 2026.08.19 — Unlicense and bundled dependency licenses
+https://github.com/yt-dlp/yt-dlp/releases/tag/2026.08.19
+https://github.com/yt-dlp/yt-dlp/tree/2026.08.19
+
+yt-dlp-ejs 0.8.0 — Unlicense and included third-party notices
+https://github.com/yt-dlp/ejs
+
+Deno 2.9.7 — MIT and included third-party notices
+https://github.com/denoland/deno/releases/tag/v2.9.7
+https://github.com/denoland/deno/tree/v2.9.7
+
+FFmpeg GPL shared build from yt-dlp/FFmpeg-Builds
+https://github.com/yt-dlp/FFmpeg-Builds/releases/tag/latest
+Build recipes and dependency source references:
+https://github.com/yt-dlp/FFmpeg-Builds
+https://github.com/BtbN/FFmpeg-Builds
+FFmpeg source: https://git.ffmpeg.org/ffmpeg.git
+Build release archive, original provenance and SHA-256 are recorded in
+DEPENDENCIES.json. The shared build's COPYING/license notices are bundled.
+
+Microsoft Visual C++ runtime DLLs redistributed inside the official Python
+and PySide6 distributions retain their original Microsoft terms/notices.
+
+FFmpeg bundled version: N-127149-g50d206a75b-20261003
+Source commit: https://github.com/FFmpeg/FFmpeg/tree/50d206a75b
+
+Qt Multimedia codec DLLs are FFmpeg shared libraries distributed with the official PySide6 Addons wheel. Publisher license notices retained under licenses/QtMultimedia-Addons/.
+
+Optional Real-ESRGAN / Real-ESRGAN-ncnn-vulkan 20220424 module — BSD 3-Clause; notices in licenses/Real-ESRGAN/. Official executable/model package is downloaded unchanged from the publisher and selectively installed.
+https://github.com/xinntao/Real-ESRGAN
+https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan
+Pinned archive and installed file hashes: app/ai_release.json.
+
+1.10 AI stream bridge: Real-ESRGAN/ncnn BSD ve glslang BSD/MIT bileşenlerini kullanır. Kaynak engine/ içinde, revision/build bilgisi engine/README.md içindedir. MinGW GCC runtime statik bağlanmıştır (GCC Runtime Library Exception); ilgili copyright ve lisanslar licenses/AI-Stream/ içindedir. Vulkan loader kullanıcı ekran kartı sürücüsü tarafından sağlanır.
+
+1.11 ONNX models: official RealESRGAN_x2plus / RealESRGAN_x4plus / realesr-general-x4v3 checkpoints converted to FP16-weight ONNX with float32 I/O. Real-ESRGAN BSD 3-Clause and BasicSR Apache 2.0 license retained under licenses/Real-ESRGAN (consult exact files). Architecture/export source in model_tools/.
+ONNX Runtime (Microsoft, MIT) is optionally downloaded directly from publisher PyPI wheels with package licenses retained in the isolated installed directory. NVIDIA CUDA/cuBLAS/cuDNN/cuFFT runtime wheels are optional publisher downloads, governed by their own NVIDIA notices/licenses, retained in each wheel .dist-info / nvidia subtree. They are not bundled in the application ZIP. DirectML license retained in its official ONNX Runtime wheel. Runtime packages are pinned and verified by app/backend_release.json.
+
+CloseShare: Node.js 24.18.0 (MIT + bundled notices), tools/LICENSE-yakinpaylas-node.txt.
+qrcode-generator (MIT), app/yakinpaylas/LICENSE-qrcode.
+Android ZXing 3.5.4 (Apache-2.0), Android source ZXING-LICENSE / ZXING-NOTICE.
+
+Dahili tarayıcı: Electron 44.7.0; lisanslar browser/LICENSE ve browser/LICENSES.chromium.html. Yauzl, pend, buffer-crc32 lisansları browser/resources/app/node_modules içindedir.
+
+Mozilla Readability 0.6.0 (Apache-2.0): https://github.com/mozilla/readability/tree/0.6.0
+License: browser/resources/app/src/vendor/Readability-LICENSE.md
+
+CloseShare: ZXing license and notices included in the Android source package.

@@ -1,0 +1,109 @@
+.clear-data-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 70px);
+  box-sizing: border-box;
+  padding: 20px;
+  overflow: auto;
+  color: #e8eaed;
+  background: #292a2d;
+  border: 1px solid #45464a;
+  border-radius: 16px;
+}
+.clear-data-dialog::backdrop {
+  background: #0009;
+}
+.clear-data-dialog button,
+.clear-data-dialog select {
+  font: inherit;
+  color: #b7d4ff;
+  background: transparent;
+  border: 1px solid #465875;
+  border-radius: 20px;
+  padding: 9px 13px;
+  cursor: pointer;
+}
+.clear-data-dialog select {
+  background: #292a2d;
+}
+.clear-data-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.clear-data-tabs button {
+  flex: 1;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+}
+.clear-data-tabs .active {
+  border-bottom-color: #a8c7fa;
+}
+.clear-data-periods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.clear-data-periods[hidden] {
+  display: none;
+}
+.clear-data-periods .active,
+.clear-data-dialog .clear-data-primary {
+  background: #a8c7fa;
+  color: #14243c;
+}
+.clear-data-list {
+  background: #232427;
+  border-radius: 14px;
+  padding: 10px 16px;
+}
+.clear-data-list label {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 11px 0;
+  cursor: pointer;
+}
+.clear-data-list input {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  accent-color: #a8c7fa;
+}
+.clear-data-list strong {
+  font-size: 13px;
+  font-weight: 500;
+  display: block;
+}
+.clear-data-list small {
+  display: block;
+  color: #aeb2ba;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 3px;
+}
+.clear-data-notice {
+  color: #aeb2ba;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.clear-data-message {
+  color: #f6aea9;
+  font-size: 12px;
+}
+.clear-data-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+.clear-data-dialog button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.clear-data-dialog button:focus-visible,
+.clear-data-dialog select:focus-visible {
+  outline: 2px solid #8ab4f8;
+  outline-offset: 2px;
+}

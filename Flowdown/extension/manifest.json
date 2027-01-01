@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Flowdown • Brave",
+  "description": "Videoyu oynatınca otomatik algılar; oynatıcı yanında indirme düğmesi ve kalite seçimi sunar. Yerel Flowdown programıyla çalışır.",
+  "version": "1.7.0",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnN714VAtNmyEah6Z1rfPoVX+ROTgomtLJ9e5Yqq0yHT9hrLkILLSIH99qwIDl6vGP2vjaTT8GSv7/uzPyNzPuHKElCWe4CbM8Bpz6Zufd0Z8pke2HFab4kk+yAMz9WsWaeZXDJyws9XTNvO/vJiLllpXH/6TeKbzdKgG3j7WoLGYqunN8zSuT/msgGrCD36pT6rfmjLHXACWmY4n5ebjCE55lXQoYHqK4t60UkBiTljjMWOZxJp47fhhHJEJ2INn4pjTdlxYA9yoze1jD5k/ipBR90TI5C7tYLXEbHYipmRz8IfmzdN6Z7x1UO0dVAHgvl38L++nv/LLZqvEoIrMQQIDAQAB",
+  "permissions": [
+    "activeTab",
+    "nativeMessaging",
+    "webRequest",
+    "storage",
+    "scripting",
+    "webNavigation"
+  ],
+  "optional_permissions": [
+    "cookies"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Flowdown • bulunan videolar"
+  },
+  "incognito": "not_allowed",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
