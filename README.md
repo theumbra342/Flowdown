@@ -1,5 +1,17 @@
 # Flowdown & CloseShare
 
+**[⬇ Windows için indir · Windows ZIP](https://github.com/theumbra342/Flowdown/releases/download/v1.32.0/Flowdown-1.32-Windows-x64.zip)**　 |　 **[⬇ Android için indir · Android APK](https://github.com/theumbra342/Flowdown/releases/download/v1.32.0/CloseShare-1.2.0-Android.apk)**
+
+**Windows:** ZIP'e sağ tıkla → **Tümünü ayıkla** → çıkan klasörde **Flowdown.exe** dosyasını aç. Programı çalıştırmak için tüm klasörü bir arada tut.
+
+**Android:** APK'yı telefonunda veya tabletinde açıp **Yükle**'ye dokun. Android izin isterse yalnızca indirdiğin tarayıcıya veya dosya yöneticisine yükleme izni ver. Kurulumdan sonra bu izni kapatabilirsin.
+
+**Windows:** Right-click the ZIP → **Extract All** → run **Flowdown.exe** in the extracted folder. Keep the whole folder together.
+
+**Android:** Open the APK and tap **Install**. If prompted, allow installs for the browser or file manager you used. You can turn this permission off after installation.
+
+[Sürüm notları / Release notes](https://github.com/theumbra342/Flowdown/releases/tag/v1.32.0) · [SHA-256](https://github.com/theumbra342/Flowdown/releases/download/v1.32.0/SHA256SUMS.txt)
+
 **[Türkçe](#türkçe) · [English](#english)**
 
 | Uygulama / App | Platform | Sürüm / Version |
